@@ -17,6 +17,7 @@
         h1 { font-size: 32px; margin-bottom: 8px; }
         h2 { font-size: 24px; margin-top: 36px; margin-bottom: 14px; }
         h3 { font-size: 18px; margin-top: 24px; margin-bottom: 10px; }
+        h4 { font-size: 16px; margin-top: 20px; margin-bottom: 8px; }
         p, li { font-size: 17px; margin-bottom: 10px; }
         ul { padding-left: 20px; }
         .date { color: #888; font-size: 14px; margin-bottom: 32px; }
@@ -26,7 +27,7 @@
 </head>
 <body>
     <h1>Privacy Policy</h1>
-    <p class="date">Effective date: May 20, 2026</p>
+    <p class="date">Effective date: May 28, 2026</p>
 
     <h2>Introduction</h2>
     <p>Icons8 LLC ("we", "our", "us") operates My Passport Photo AI. This Privacy Policy explains how we handle your information when you use our app.</p>
@@ -36,33 +37,66 @@
     <h3>Photos and Camera</h3>
     <ul>
         <li>The app uses your device camera to help you take document photos.</li>
-        <li>All photos are stored only on your device.</li>
-        <li>Face analysis is performed entirely on your device.</li>
-        <li>Your photos are never sent to external servers.</li>
+        <li>All photos are stored only on your device in the app's private storage area.</li>
+        <li>Your photos are never uploaded to any server or cloud service.</li>
+        <li>You can delete your saved photos at any time from within the app.</li>
     </ul>
+
+    <h3>Face Data</h3>
+    <p>The app uses Apple's built-in Vision framework to analyze your face during the camera preview. This analysis helps you take a compliant document photo by providing real-time guidance. All face analysis is performed entirely on your device.</p>
+
+    <h4>What face data is analyzed</h4>
+    <p>During the camera preview, the app detects your face in each video frame and extracts the following information:</p>
+    <ul>
+        <li><strong>Face position and size</strong> - the location and dimensions of your face within the frame, used to guide you to the correct position and distance from the camera.</li>
+        <li><strong>Lighting level</strong> - the brightness of your face area, used to warn you if lighting is too dim or uneven for a quality photo.</li>
+        <li><strong>Focus quality</strong> - the sharpness of the image in the face area, used to warn you if the photo would be blurry.</li>
+        <li><strong>Eye openness</strong> - whether your eyes are open or closed (as a simple yes/no value), used to ensure compliance with document photo requirements that both eyes must be open.</li>
+        <li><strong>Facial expression</strong> - whether a smile is detected (as a simple yes/no value), used to ensure a neutral expression as required by most document photo standards.</li>
+        <li><strong>Head angle</strong> - the tilt of your head, used to ensure your head is straight as required by document photo standards.</li>
+    </ul>
+    <p>The app also uses person segmentation to separate you from the background, allowing the app to replace the background with a solid color as required by document photo standards.</p>
+
+    <h4>How face data is used</h4>
+    <p>Face data is used exclusively for the following purposes:</p>
+    <ul>
+        <li>Displaying real-time quality indicators on the camera screen (such as "eyes closed", "face too far", "head tilted") to help you take a compliant photo.</li>
+        <li>Determining the correct crop region so your photo meets the size and positioning requirements for the selected country and document type.</li>
+        <li>Removing or replacing the background with a solid color.</li>
+    </ul>
+    <p>The app does not perform facial recognition, does not create facial embeddings or biometric templates, and does not compare faces between photos. Face data is never used to identify you.</p>
+
+    <h4>Face data retention</h4>
+    <p>Face analysis data (face position, landmarks, quality metrics, segmentation masks) exists only in your device's temporary memory while the camera screen is active. It is discarded immediately after each video frame is processed and is never written to disk. When you close the camera screen, all face analysis data is released from memory. No face analysis data is stored alongside your saved photos.</p>
+
+    <h4>Face data sharing</h4>
+    <p>Face analysis data (face position, landmarks, segmentation masks) is never shared with any third party and never leaves your device. The app sends aggregated, non-identifying quality statistics (such as average brightness value, sharpness value, and simple yes/no indicators for eye openness and expression) to our analytics services for product improvement. These statistics are numerical values that cannot be used to identify any individual or reconstruct any facial features.</p>
 
     <h3>Usage Analytics</h3>
     <ul>
         <li>We collect anonymous usage data, such as which screens are opened and which actions are taken.</li>
-        <li>No personal information is transmitted.</li>
+        <li>We send aggregated photo quality statistics (brightness, sharpness, and compliance check results) to our analytics services (Firebase Analytics and Amplitude) to improve the app experience. These statistics are simple numerical values and cannot identify any individual.</li>
+        <li>No photos, face images, or biometric data are transmitted.</li>
     </ul>
 
     <h3>Advertising</h3>
     <ul>
         <li>The app displays ads through third-party ad networks.</li>
         <li>We request your permission before personalizing ads. Ads may still be shown without personalization.</li>
+        <li>Ad networks do not receive any photos or face data from the app.</li>
     </ul>
 
     <h2>Information We Do NOT Collect</h2>
     <ul>
         <li>We do not require accounts, logins, or email addresses.</li>
         <li>We do not upload your photos to any server.</li>
-        <li>We do not collect biometric data.</li>
+        <li>We do not store biometric data, facial embeddings, or facial recognition templates.</li>
+        <li>We do not perform facial recognition or identify users by their face.</li>
         <li>We do not have access to your payment information.</li>
     </ul>
 
     <h2>Sharing of Information</h2>
-    <p>We do not sell your personal data to third parties.</p>
+    <p>We do not sell your personal data to third parties. Face analysis data never leaves your device. Aggregated, non-identifying quality statistics are shared with our analytics providers (Firebase Analytics and Amplitude) solely for product improvement. Ad networks receive standard ad request data but no photos or face data from the app.</p>
 
     <h2>Children's Privacy</h2>
     <p>Our app is not intended for children under 13. We do not knowingly collect information from children under 13.</p>
